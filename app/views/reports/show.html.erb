@@ -1,0 +1,40 @@
+ 
+<style>
+.footer {
+  position: relative;
+  width: 100%;
+  text-align: center;
+  bottom: 500px;
+}
+</style>
+
+<% productos_por_pagina = 5 %>
+<% productos = [] %>
+
+<% 17.times do |i| %>
+  <% productos << { codigo: i + 1, nombre: "Producto #{('A'.ord + i).chr}" } %>
+<% end %>
+
+<% paginas = productos.each_slice(productos_por_pagina).to_a %>
+
+<% paginas.each_with_index do |pagina, index| %>
+  <div class="page-<%= index %>">
+    <h3>Lista de Productos</h3>
+    <table border="1" cellspacing="0" cellpadding="5" width="100%">
+      <tr>
+        <th>Código</th>
+        <th>Nombre</th>
+      </tr>
+      <% pagina.each do |prod| %>
+        <tr>
+          <td><%= prod[:codigo] %></td>
+          <td><%= prod[:nombre] %></td>
+        </tr>
+      <% end %>
+    </table>
+    <div class="footer">
+      firma 1 _____ firma 2 _______
+    </div>
+    <div style="page-break-after: always;"></div>
+  </div>
+<% end %>
