@@ -1,40 +1,59 @@
- 
 <style>
-.footer {
-  position: relative;
-  width: 100%;
-  text-align: center;
-  bottom: 500px;
-}
-</style>
+  .container {
+    display: flex;
+    flex-direction: column;
+  }
 
-<% productos_por_pagina = 5 %>
+  .body {
+    flex: 1;
+  }
+</style>
 <% productos = [] %>
 
-<% 17.times do |i| %>
+<% 26.times do |i| %>
   <% productos << { codigo: i + 1, nombre: "Producto #{('A'.ord + i).chr}" } %>
 <% end %>
 
-<% paginas = productos.each_slice(productos_por_pagina).to_a %>
-
-<% paginas.each_with_index do |pagina, index| %>
-  <div class="page-<%= index %>">
-    <h3>Lista de Productos</h3>
-    <table border="1" cellspacing="0" cellpadding="5" width="100%">
-      <tr>
-        <th>Código</th>
-        <th>Nombre</th>
-      </tr>
-      <% pagina.each do |prod| %>
-        <tr>
-          <td><%= prod[:codigo] %></td>
-          <td><%= prod[:nombre] %></td>
-        </tr>
-      <% end %>
-    </table>
-    <div class="footer">
+  <div class="container">
+    <p class="p" style="position: absolute;"></p>
+    <div class="header">
+      <h1>Reporte de Productos</h1>
+      <p>Fecha: <%= Time.now.strftime("%d/%m/%Y") %></p>
+    </div>
+    <div class="body">
+      <h3>Lista de Productos</h3>
+      <table border="1" cellspacing="0" cellpadding="5" width="100%">
+        <thead>
+          <tr>
+            <th>Código</th>
+            <th>Nombre</th>
+          </tr>
+        </thead>
+        <tbody>
+          <% productos.each do |producto| %>
+            <tr>
+              <td><%= producto[:codigo] %></td>
+              <td><%= producto[:nombre] %></td>
+            </tr>
+          <% end %>
+        </tbody>
+      </table>
+    </div>
+       <div class="footer">
       firma 1 _____ firma 2 _______
     </div>
-    <div style="page-break-after: always;"></div>
   </div>
-<% end %>
+
+<script>
+  const contenedor = document.querySelector('.container');
+  const alturaPx = contenedor.scrollHeight;
+  const alturaPaginaPx = 960;
+  const numPaginas = Math.ceil(alturaPx / alturaPaginaPx);
+
+  if (alturaPx < alturaPaginaPx){
+    contenedor.style.height = `${alturaPaginaPx}px`;
+  } else {
+    const alturaTotalPx = numPaginas * alturaPaginaPx;
+    contenedor.style.height = `${alturaTotalPx}px`;
+  }
+</script>
